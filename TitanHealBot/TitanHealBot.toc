@@ -5,4 +5,6 @@
 ## RequiredDeps: Titan
 ## RequiredDeps: HealBot
 ## Version: 3.3.0.2
+## X-Nozdor-DemonHunter: 1
+## X-Nozdor-Monk: 1
 HealBot_Titan.xml

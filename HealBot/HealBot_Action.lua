@@ -293,6 +293,11 @@ function HealBot_Action_SetrSpell()
         HealBot_bSpell=HEALBOT_WATER_SHIELD
         HealBot_dSpell=HEALBOT_CURE_DISEASE
         HealBot_rSpell=HEALBOT_ANCESTRALSPIRIT
+    elseif strsub(HealBot_PlayerClassEN,1,4)=="MONK" then
+        HealBot_hSpell=HEALBOT_VIVIFY
+        HealBot_bSpell=HEALBOT_TIGERS_LUST
+        HealBot_dSpell=HEALBOT_DETOX
+        HealBot_rSpell=HEALBOT_RESUSCITATE
     elseif strsub(HealBot_PlayerClassEN,1,4)=="WARL" then
         HealBot_bSpell=HEALBOT_UNENDING_BREATH
         HealBot_hSpell=HEALBOT_HEALTH_FUNNEL
@@ -2413,6 +2418,10 @@ function HealBot_Action_ClassColour(hbGUID, unit)
             HealBot_ClassColR[hbGUID],HealBot_ClassColG[hbGUID],HealBot_ClassColB[hbGUID] = 0.58,0.51,0.79
         elseif strsub(class,1,4)=="DEAT" then
             HealBot_ClassColR[hbGUID],HealBot_ClassColG[hbGUID],HealBot_ClassColB[hbGUID] = 0.78,0.04,0.04
+        elseif strsub(class,1,4)=="DEMO" then
+            HealBot_ClassColR[hbGUID],HealBot_ClassColG[hbGUID],HealBot_ClassColB[hbGUID] = 0.64,0.19,0.79
+        elseif strsub(class,1,4)=="MONK" then
+            HealBot_ClassColR[hbGUID],HealBot_ClassColG[hbGUID],HealBot_ClassColB[hbGUID] = 0,1,0.59
         else
             HealBot_ClassColR[hbGUID],HealBot_ClassColG[hbGUID],HealBot_ClassColB[hbGUID] = 0.78,0.61,0.43
         end
