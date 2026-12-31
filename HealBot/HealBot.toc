@@ -7,6 +7,7 @@
 ## OptionalDeps: LibSharedMedia-3.0, LibHealComm-4.0, LibQuickHealth-2.0, LibTalentQuery-1.0
 ## Version: 3.3.5.5
 ## X-Nozdor-DemonHunter: 1
+## X-Nozdor-Monk: 1
 
 embeds.xml
 

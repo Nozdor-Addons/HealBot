@@ -134,6 +134,7 @@ function TitanPanelRightClickMenu_PrepareHealBotMenu()
       HEALBOT_CLASSES_HEALERS,
       HEALBOT_CLASSES_CUSTOM,
       HEALBOT_DEMONHUNTER,
+      HEALBOT_MONK,
       }
 
   HealBot_Titan_ExtraSort_List = {

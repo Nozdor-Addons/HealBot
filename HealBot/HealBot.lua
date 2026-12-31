@@ -99,6 +99,7 @@ local HealBot_Ignore_Class_Debuffs = {
                           [HEALBOT_DEBUFF_IGNITE_MANA] = true,
                           [HEALBOT_DEBUFF_VIPER_STING] = true,
                           [HEALBOT_DEBUFF_UNSTABLE_AFFL] = true,},
+    ["MONK"] = { [HEALBOT_DEBUFF_UNSTABLE_AFFL] = true,},
 };
 
 local HealBot_Ignore_Movement_Debuffs = {
@@ -1958,6 +1959,34 @@ function HealBot_configClassHoT(class, race)
         HealBot_Watch_HoT[HEALBOT_RIPTIDE]="C"
     else
         HealBot_Watch_HoT[HEALBOT_RIPTIDE]=nil
+    end
+    if hbClassHoTwatch[HEALBOT_SOOTHING_MIST]==3 then
+        HealBot_Watch_HoT[HEALBOT_SOOTHING_MIST]="A"
+    elseif hbClassHoTwatch[HEALBOT_SOOTHING_MIST]==2 and class==HealBot_Class_En[HEALBOT_MONK] then
+        HealBot_Watch_HoT[HEALBOT_SOOTHING_MIST]="C"
+    else
+        HealBot_Watch_HoT[HEALBOT_SOOTHING_MIST]=nil
+    end
+    if hbClassHoTwatch[HEALBOT_ENVELOPING_MIST]==3 then
+        HealBot_Watch_HoT[HEALBOT_ENVELOPING_MIST]="A"
+    elseif hbClassHoTwatch[HEALBOT_ENVELOPING_MIST]==2 and class==HealBot_Class_En[HEALBOT_MONK] then
+        HealBot_Watch_HoT[HEALBOT_ENVELOPING_MIST]="C"
+    else
+        HealBot_Watch_HoT[HEALBOT_ENVELOPING_MIST]=nil
+    end
+    if hbClassHoTwatch[HEALBOT_RENEWING_MIST]==3 then
+        HealBot_Watch_HoT[HEALBOT_RENEWING_MIST]="A"
+    elseif hbClassHoTwatch[HEALBOT_RENEWING_MIST]==2 and class==HealBot_Class_En[HEALBOT_MONK] then
+        HealBot_Watch_HoT[HEALBOT_RENEWING_MIST]="C"
+    else
+        HealBot_Watch_HoT[HEALBOT_RENEWING_MIST]=nil
+    end
+    if hbClassHoTwatch[HEALBOT_LIFE_COCOON]==3 then
+        HealBot_Watch_HoT[HEALBOT_LIFE_COCOON]="A"
+    elseif hbClassHoTwatch[HEALBOT_LIFE_COCOON]==2 and class==HealBot_Class_En[HEALBOT_MONK] then
+        HealBot_Watch_HoT[HEALBOT_LIFE_COCOON]="C"
+    else
+        HealBot_Watch_HoT[HEALBOT_LIFE_COCOON]=nil
     end
     if hbClassHoTwatch[HEALBOT_EARTHLIVING_WEAPON]==3 then
         HealBot_Watch_HoT[HEALBOT_EARTHLIVING_WEAPON]="A"
@@ -4443,7 +4472,7 @@ function HealBot_OnEvent_UnitSpellcastSent(self,caster,spellName,spellRank,unitN
     xUnit = HealBot_UnitID[uscGUID];
     if caster=="player" and uscGUID and UnitExists(xUnit) then
         uscSpell=spellName.."("..spellRank..")"
-        if spellName==HEALBOT_RESURRECTION or spellName==HEALBOT_ANCESTRALSPIRIT or spellName==HEALBOT_REBIRTH or spellName==HEALBOT_REDEMPTION or spellName==HEALBOT_REVIVE then
+        if spellName==HEALBOT_RESURRECTION or spellName==HEALBOT_ANCESTRALSPIRIT or spellName==HEALBOT_REBIRTH or spellName==HEALBOT_REDEMPTION or spellName==HEALBOT_REVIVE or spellName==HEALBOT_RESUSCITATE then
             HealBot_IamRessing = uscName;
             if HealBot_IamRessing then
                 HealBot_Comms_SendAddonMsg("CTRA", "RES "..HealBot_IamRessing, HealBot_AddonMsgType, HealBot_PlayerName)
@@ -5222,6 +5251,11 @@ function HealBot_SmartCast(hbGUID,hlthDelta)
     x=0;
     y=0;
     z=false;
+    if strsub(HealBot_PlayerClassEN,1,4)=="MONK" then
+        -- monk spells have no ranks, so there is no healing data to choose by
+        if HealBot_GetSpellId(HEALBOT_VIVIFY) then return HEALBOT_VIVIFY end
+        return nil
+    end
     for sName,sNameRank in pairs(HealBot_SmartCast_Spells) do
         if (HealBot_Spells[sNameRank]) then
             if HealBot_Spells[sNameRank].HealsDur<(hlthDelta*2) then
@@ -5694,6 +5728,8 @@ function HealBot_DoReset_Cures(PlayerClassEN)
           HealBot_Config.HealBotDebuffText = {[1]=HEALBOT_CURE_DISEASE,[2]=HEALBOT_DISPEL_MAGIC,[3]=HEALBOT_WORDS_NONE}
     elseif strsub(PlayerClassEN,1,4)=="SHAM" then
           HealBot_Config.HealBotDebuffText = {[1]=HEALBOT_CURE_TOXINS,[2]=HEALBOT_WORDS_NONE,[3]=HEALBOT_WORDS_NONE}
+    elseif strsub(PlayerClassEN,1,4)=="MONK" then
+          HealBot_Config.HealBotDebuffText = {[1]=HEALBOT_DETOX,[2]=HEALBOT_WORDS_NONE,[3]=HEALBOT_WORDS_NONE}
     elseif strsub(PlayerClassEN,1,4)=="MAGE" then
           HealBot_Config.HealBotDebuffText = {[1]=HEALBOT_REMOVE_CURSE,[2]=HEALBOT_WORDS_NONE,[3]=HEALBOT_WORDS_NONE}
     end
@@ -5776,6 +5812,33 @@ function HealBot_DoReset_Spells(PlayerClassEN)
           ["AltLeft"] = HEALBOT_RESURRECTION,
           ["ShiftRight"] = HEALBOT_POWER_WORD_SHIELD,
           ["Middle"] = HEALBOT_RENEW,
+          ["Button4"] = HEALBOT_MAINTANK,
+          ["Button5"] = HEALBOT_MAINASSIST,
+          ["Ctrl-ShiftLeft"] = HEALBOT_MENU,
+          ["Ctrl-ShiftRight"] = HEALBOT_HBMENU,
+                                         }
+    elseif strsub(PlayerClassEN,1,4)=="MONK" then
+        HealBot_Config.EnabledKeyCombo = {
+          ["Left"] = HEALBOT_VIVIFY,
+          ["CtrlLeft"] = HEALBOT_DETOX,
+          ["Right"] = HEALBOT_ENVELOPING_MIST,
+          ["ShiftRight"] = HEALBOT_LIFE_COCOON,
+          ["CtrlRight"] = HEALBOT_DETOX,
+          ["Middle"] = HEALBOT_RENEWING_MIST,
+          ["ShiftMiddle"] = bandage,
+          ["AltMiddle"] = HEALBOT_SOOTHING_MIST,
+          ["Button4"] = HEALBOT_MAINTANK,
+          ["Button5"] = HEALBOT_MAINASSIST,
+          ["Alt-ShiftLeft"] = HEALBOT_DISABLED_TARGET,
+          ["Alt-ShiftRight"] = HEALBOT_ASSIST,
+          ["Ctrl-ShiftLeft"] = HEALBOT_MENU,
+          ["Ctrl-ShiftRight"] = HEALBOT_HBMENU,
+                                         }
+        HealBot_Config.DisabledKeyCombo = {
+          ["Left"] = HEALBOT_DISABLED_TARGET,
+          ["AltLeft"] = HEALBOT_RESUSCITATE,
+          ["Right"] = HEALBOT_ASSIST,
+          ["Middle"] = HEALBOT_RENEWING_MIST,
           ["Button4"] = HEALBOT_MAINTANK,
           ["Button5"] = HEALBOT_MAINASSIST,
           ["Ctrl-ShiftLeft"] = HEALBOT_MENU,

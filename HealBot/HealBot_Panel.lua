@@ -307,6 +307,7 @@ local HealBot_ClassIconCoord = {
     PALADIN = {3,1},
     DEATHKNIGHT = {3,2},
     DEMONHUNTER = {3,4},
+    MONK = {3,3},
     DEFAULT = {4,4}};
     
 local ciCol,ciRow=nil,nil

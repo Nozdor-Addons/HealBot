@@ -527,6 +527,19 @@
 									<OnClick>HealBot_Options_EFClass_OnClick(self)</OnClick>
 								</Scripts>
 							</CheckButton>
+							<CheckButton name="HealBot_Options_EFClassMonk" inherits="SendMailRadioButtonTemplate" id="12">
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="HealBot_Options_EFClassDemonHunter" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="110" y="0"/>
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>HealBot_Options_SetText(self,HEALBOT_MONK)</OnLoad>
+									<OnClick>HealBot_Options_EFClass_OnClick(self)</OnClick>
+								</Scripts>
+							</CheckButton>
 
 						</Frames>
 					</Frame>
